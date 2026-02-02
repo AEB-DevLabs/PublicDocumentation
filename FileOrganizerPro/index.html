@@ -147,6 +147,7 @@
             font-weight: 600;
             text-decoration: none;
             transition: all 0.2s;
+            cursor: pointer;
         }
 
         .btn-primary {
@@ -232,44 +233,6 @@
             color: var(--gray);
         }
 
-        /* Screenshots Section */
-        .screenshots {
-            padding: 5rem 2rem;
-            background: #f1f5f9;
-        }
-
-        .screenshots-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .screenshot-showcase {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .screenshot-item {
-            background: white;
-            padding: 1rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            max-width: 500px;
-        }
-
-        .screenshot-item img {
-            width: 100%;
-            border-radius: 8px;
-        }
-
-        .screenshot-item p {
-            text-align: center;
-            margin-top: 0.75rem;
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
         /* Legal Section */
         .legal {
             padding: 4rem 2rem;
@@ -324,10 +287,16 @@
 
         .support p {
             opacity: 0.8;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             max-width: 500px;
             margin-left: auto;
             margin-right: auto;
+        }
+
+        .support .github-note {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 1rem;
         }
 
         .support .btn {
@@ -424,13 +393,13 @@
             <span class="lang-pt">Deteccao poderosa de duplicados, gerenciamento de versoes e ferramentas inteligentes de limpeza. Assuma o controle do seu espaco em disco.</span>
         </p>
         <div class="cta-buttons">
-            <a href="https://apps.microsoft.com/detail/9N4VWWGF2VSW" class="btn btn-primary">
+            <span class="btn btn-primary" style="cursor: default; opacity: 0.9;">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                     <path d="M0 0h9.5v9.5H0V0zm10.5 0H20v9.5h-9.5V0zM0 10.5h9.5V20H0v-9.5zm10.5 0H20V20h-9.5v-9.5z"/>
                 </svg>
-                <span class="lang-en">Get it on Microsoft Store</span>
-                <span class="lang-pt">Baixe na Microsoft Store</span>
-            </a>
+                <span class="lang-en">Microsoft Store (Coming Soon)</span>
+                <span class="lang-pt">Microsoft Store (Em Breve)</span>
+            </span>
             <a href="#features" class="btn btn-secondary">
                 <span class="lang-en">Learn More</span>
                 <span class="lang-pt">Saiba Mais</span>
@@ -534,16 +503,16 @@
                     <span class="lang-en">Terms of Use</span>
                     <span class="lang-pt">Termos de Uso</span>
                 </h3>
-                <a href="TERMS_OF_USE.md">English</a>
-                <a href="TERMS_OF_USE_PT.md">Portugues</a>
+                <a href="terms-en.html">English</a>
+                <a href="terms-pt.html">Portugues</a>
             </div>
             <div class="legal-card">
                 <h3>
                     <span class="lang-en">Privacy Policy</span>
                     <span class="lang-pt">Politica de Privacidade</span>
                 </h3>
-                <a href="PRIVACY_POLICY.md">English</a>
-                <a href="PRIVACY_POLICY_PT.md">Portugues</a>
+                <a href="privacy-en.html">English</a>
+                <a href="privacy-pt.html">Portugues</a>
             </div>
         </div>
     </section>
@@ -555,16 +524,20 @@
             <span class="lang-pt">Precisa de Ajuda?</span>
         </h2>
         <p>
-            <span class="lang-en">Found a bug or have a feature request? We'd love to hear from you!</span>
-            <span class="lang-pt">Encontrou um bug ou tem uma sugestao? Adorariamos ouvir voce!</span>
+            <span class="lang-en">Found a bug or have a feature request? Report it on our GitHub page.</span>
+            <span class="lang-pt">Encontrou um bug ou tem uma sugestao? Reporte em nossa pagina do GitHub.</span>
         </p>
-        <a href="https://github.com/AEB-DevLabs/PublicDocumentation/issues/new/choose" class="btn">
+        <a href="https://github.com/AEB-DevLabs/PublicDocumentation/issues" target="_blank" class="btn">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0110 4.844c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.163 20 14.418 20 10c0-5.523-4.477-10-10-10z"/>
             </svg>
-            <span class="lang-en">Report Issue on GitHub</span>
-            <span class="lang-pt">Reportar Problema no GitHub</span>
+            <span class="lang-en">View Issues on GitHub</span>
+            <span class="lang-pt">Ver Issues no GitHub</span>
         </a>
+        <p class="github-note">
+            <span class="lang-en">* A GitHub account is required to create issues</span>
+            <span class="lang-pt">* E necessaria uma conta GitHub para criar issues</span>
+        </p>
     </section>
 
     <!-- Footer -->
