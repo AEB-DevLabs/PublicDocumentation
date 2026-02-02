@@ -1,0 +1,62 @@
+name: Question / Pergunta
+description: Ask a question about File Organizer Pro / Fazer uma pergunta sobre o File Organizer Pro
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Question / Pergunta
+        Have a question about how to use File Organizer Pro? We're here to help!
+        Tem uma pergunta sobre como usar o File Organizer Pro? Estamos aqui para ajudar!
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Preferred Language / Idioma Preferido
+      options:
+        - English
+        - Portugues
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / Categoria
+      options:
+        - Installation / Instalacao
+        - Features / Recursos
+        - Performance / Desempenho
+        - Troubleshooting / Solucao de Problemas
+        - Other / Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question / Sua Pergunta
+      description: |
+        What would you like to know?
+        O que voce gostaria de saber?
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried? / O que voce ja tentou?
+      description: |
+        Have you tried any solutions or searched the documentation?
+        Voce ja tentou alguma solucao ou pesquisou na documentacao?
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: App Version / Versao do App
+      placeholder: "1.0.0"
+    validations:
+      required: false
