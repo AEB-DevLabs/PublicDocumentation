@@ -1,0 +1,123 @@
+name: Bug Report / Relatar Bug
+description: Report a bug or issue with File Organizer Pro / Relatar um bug ou problema
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Thank you for reporting a bug! / Obrigado por relatar um bug!
+        Please fill out the form below to help us understand and fix the issue.
+        Por favor, preencha o formulario abaixo para nos ajudar a entender e corrigir o problema.
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Preferred Language / Idioma Preferido
+      options:
+        - English
+        - Portugues
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description / Descricao do Bug
+      description: |
+        A clear description of what the bug is.
+        Uma descricao clara do que e o bug.
+      placeholder: |
+        Describe what happened...
+        Descreva o que aconteceu...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / Passos para Reproduzir
+      description: |
+        How can we reproduce this issue?
+        Como podemos reproduzir este problema?
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+        ---
+        1. Va para '...'
+        2. Clique em '...'
+        3. Veja o erro
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior / Comportamento Esperado
+      description: |
+        What did you expect to happen?
+        O que voce esperava que acontecesse?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior / Comportamento Atual
+      description: |
+        What actually happened?
+        O que realmente aconteceu?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: App Version / Versao do App
+      description: |
+        Which version are you using? (Check Help > About)
+        Qual versao voce esta usando? (Veja Ajuda > Sobre)
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows Version / Versao do Windows
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server
+        - Other / Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: |
+        If applicable, add screenshots to help explain the problem.
+        Se aplicavel, adicione capturas de tela para ajudar a explicar o problema.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context / Contexto Adicional
+      description: |
+        Any other information that might help us.
+        Qualquer outra informacao que possa nos ajudar.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation / Confirmacao
+      options:
+        - label: I have searched existing issues and this is not a duplicate / Eu pesquisei os issues existentes e este nao e um duplicado
+          required: true

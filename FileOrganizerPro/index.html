@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="File Organizer Pro - Powerful desktop application for file organization, duplicate detection, and disk cleanup for Windows.">
+    <meta name="keywords" content="file organizer, duplicate finder, disk cleanup, Windows app, file management">
+    <meta name="author" content="AEB DevLabs">
+    <title>File Organizer Pro - Smart File Organization for Windows</title>
+    <link rel="icon" type="image/png" href="assets/icon-32.png">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.25rem;
+            background: #e2e8f0;
+            border-radius: 6px;
+        }
+
+        .lang-btn {
+            padding: 0.25rem 0.75rem;
+            border: none;
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* Screenshots Section */
+        .screenshots {
+            padding: 5rem 2rem;
+            background: #f1f5f9;
+        }
+
+        .screenshots-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .screenshot-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .screenshot-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .screenshot-item p {
+            text-align: center;
+            margin-top: 0.75rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Legal Section */
+        .legal {
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .legal-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .legal-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .legal-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .legal-card a {
+            display: block;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .legal-card a:hover {
+            background: #eff6ff;
+        }
+
+        /* Support Section */
+        .support {
+            padding: 4rem 2rem;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+
+        .support h2 {
+            margin-bottom: 1rem;
+        }
+
+        .support p {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .support .btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .support .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Language Toggle */
+        .lang-en, .lang-pt { display: none; }
+        [data-lang="en"] .lang-en { display: block; }
+        [data-lang="pt"] .lang-pt { display: block; }
+        [data-lang="en"] span.lang-en { display: inline; }
+        [data-lang="pt"] span.lang-pt { display: inline; }
+    </style>
+</head>
+<body data-lang="en">
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
+                    <path d="M8 10h16M8 16h12M8 22h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#2563eb"/>
+                            <stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                File Organizer Pro
+            </a>
+            <div class="nav-links">
+                <a href="#features">
+                    <span class="lang-en">Features</span>
+                    <span class="lang-pt">Recursos</span>
+                </a>
+                <a href="#legal">
+                    <span class="lang-en">Legal</span>
+                    <span class="lang-pt">Legal</span>
+                </a>
+                <a href="#support">
+                    <span class="lang-en">Support</span>
+                    <span class="lang-pt">Suporte</span>
+                </a>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+                    <button class="lang-btn" onclick="setLang('pt')">PT</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>
+            <span class="lang-en">Organize Your Files Smarter</span>
+            <span class="lang-pt">Organize Seus Arquivos de Forma Inteligente</span>
+        </h1>
+        <p>
+            <span class="lang-en">Powerful duplicate detection, version management, and intelligent cleanup tools. Take control of your disk space.</span>
+            <span class="lang-pt">Deteccao poderosa de duplicados, gerenciamento de versoes e ferramentas inteligentes de limpeza. Assuma o controle do seu espaco em disco.</span>
+        </p>
+        <div class="cta-buttons">
+            <a href="https://apps.microsoft.com/detail/9N4VWWGF2VSW" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M0 0h9.5v9.5H0V0zm10.5 0H20v9.5h-9.5V0zM0 10.5h9.5V20H0v-9.5zm10.5 0H20V20h-9.5v-9.5z"/>
+                </svg>
+                <span class="lang-en">Get it on Microsoft Store</span>
+                <span class="lang-pt">Baixe na Microsoft Store</span>
+            </a>
+            <a href="#features" class="btn btn-secondary">
+                <span class="lang-en">Learn More</span>
+                <span class="lang-pt">Saiba Mais</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>
+                <span class="lang-en">Powerful Features</span>
+                <span class="lang-pt">Recursos Poderosos</span>
+            </h2>
+            <p>
+                <span class="lang-en">Everything you need to keep your files organized</span>
+                <span class="lang-pt">Tudo que voce precisa para manter seus arquivos organizados</span>
+            </p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">&#128269;</div>
+                <h3>
+                    <span class="lang-en">Duplicate Detection</span>
+                    <span class="lang-pt">Deteccao de Duplicados</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Find and remove duplicate files using advanced hash algorithms. Free up valuable disk space instantly.</span>
+                    <span class="lang-pt">Encontre e remova arquivos duplicados usando algoritmos de hash avancados. Libere espaco em disco instantaneamente.</span>
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128196;</div>
+                <h3>
+                    <span class="lang-en">Version Detection</span>
+                    <span class="lang-pt">Deteccao de Versoes</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Automatically identify file versions like document_v1, document_v2, and help you keep only what you need.</span>
+                    <span class="lang-pt">Identifique automaticamente versoes de arquivos como documento_v1, documento_v2, e mantenha apenas o necessario.</span>
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128230;</div>
+                <h3>
+                    <span class="lang-en">Archive Management</span>
+                    <span class="lang-pt">Gerenciamento de Arquivos</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Detect extracted archives alongside their original ZIP/RAR files. Clean up redundant copies.</span>
+                    <span class="lang-pt">Detecte arquivos extraidos junto com seus ZIPs/RARs originais. Limpe copias redundantes.</span>
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128444;</div>
+                <h3>
+                    <span class="lang-en">Similar Images</span>
+                    <span class="lang-pt">Imagens Similares</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Find visually similar images even if they have different sizes or formats. Perfect for photo organization.</span>
+                    <span class="lang-pt">Encontre imagens visualmente similares mesmo com tamanhos ou formatos diferentes. Perfeito para organizar fotos.</span>
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128465;</div>
+                <h3>
+                    <span class="lang-en">Smart Cleanup</span>
+                    <span class="lang-pt">Limpeza Inteligente</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Find temporary files, empty folders, old files, and other cleanup candidates with one click.</span>
+                    <span class="lang-pt">Encontre arquivos temporarios, pastas vazias, arquivos antigos e outros candidatos a limpeza com um clique.</span>
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128736;</div>
+                <h3>
+                    <span class="lang-en">Safe Operations</span>
+                    <span class="lang-pt">Operacoes Seguras</span>
+                </h3>
+                <p>
+                    <span class="lang-en">All deletions go to a recoverable trash. Undo any operation with confidence.</span>
+                    <span class="lang-pt">Todas as exclusoes vao para uma lixeira recuperavel. Desfaca qualquer operacao com confianca.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Section -->
+    <section class="legal" id="legal">
+        <div class="section-title">
+            <h2>
+                <span class="lang-en">Legal Documents</span>
+                <span class="lang-pt">Documentos Legais</span>
+            </h2>
+        </div>
+        <div class="legal-cards">
+            <div class="legal-card">
+                <h3>
+                    <span class="lang-en">Terms of Use</span>
+                    <span class="lang-pt">Termos de Uso</span>
+                </h3>
+                <a href="TERMS_OF_USE.md">English</a>
+                <a href="TERMS_OF_USE_PT.md">Portugues</a>
+            </div>
+            <div class="legal-card">
+                <h3>
+                    <span class="lang-en">Privacy Policy</span>
+                    <span class="lang-pt">Politica de Privacidade</span>
+                </h3>
+                <a href="PRIVACY_POLICY.md">English</a>
+                <a href="PRIVACY_POLICY_PT.md">Portugues</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support" id="support">
+        <h2>
+            <span class="lang-en">Need Help?</span>
+            <span class="lang-pt">Precisa de Ajuda?</span>
+        </h2>
+        <p>
+            <span class="lang-en">Found a bug or have a feature request? We'd love to hear from you!</span>
+            <span class="lang-pt">Encontrou um bug ou tem uma sugestao? Adorariamos ouvir voce!</span>
+        </p>
+        <a href="https://github.com/AEB-DevLabs/PublicDocumentation/issues/new/choose" class="btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0110 4.844c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.163 20 14.418 20 10c0-5.523-4.477-10-10-10z"/>
+            </svg>
+            <span class="lang-en">Report Issue on GitHub</span>
+            <span class="lang-pt">Reportar Problema no GitHub</span>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 <a href="https://github.com/AEB-DevLabs">AEB DevLabs</a>.
+            <span class="lang-en">All rights reserved.</span>
+            <span class="lang-pt">Todos os direitos reservados.</span>
+        </p>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            document.body.setAttribute('data-lang', lang);
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+            });
+            localStorage.setItem('lang', lang);
+        }
+
+        // Load saved language or detect from browser
+        const savedLang = localStorage.getItem('lang');
+        const browserLang = navigator.language.startsWith('pt') ? 'pt' : 'en';
+        setLang(savedLang || browserLang);
+    </script>
+</body>
+</html>

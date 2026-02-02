@@ -1,0 +1,89 @@
+name: Feature Request / Sugestao de Recurso
+description: Suggest a new feature or improvement / Sugerir um novo recurso ou melhoria
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Feature Request / Sugestao de Recurso
+        We appreciate your ideas to make File Organizer Pro better!
+        Agradecemos suas ideias para tornar o File Organizer Pro melhor!
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Preferred Language / Idioma Preferido
+      options:
+        - English
+        - Portugues
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Problema
+      description: |
+        Is your feature request related to a problem? Please describe.
+        Sua sugestao esta relacionada a um problema? Por favor, descreva.
+      placeholder: |
+        I'm always frustrated when...
+        Eu sempre fico frustrado quando...
+    validations:
+      required: false
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution / Solucao Proposta
+      description: |
+        Describe the feature you'd like to see.
+        Descreva o recurso que voce gostaria de ver.
+      placeholder: |
+        I would like to be able to...
+        Eu gostaria de poder...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered / Alternativas Consideradas
+      description: |
+        Have you considered any alternative solutions or workarounds?
+        Voce considerou alguma solucao alternativa ou contorno?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority / Prioridade
+      description: |
+        How important is this feature to you?
+        Quao importante e este recurso para voce?
+      options:
+        - Nice to have / Seria bom ter
+        - Important / Importante
+        - Critical / Critico
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context / Contexto Adicional
+      description: |
+        Any other context, screenshots, or examples about the feature request.
+        Qualquer outro contexto, capturas de tela ou exemplos sobre a sugestao.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation / Confirmacao
+      options:
+        - label: I have searched existing issues and this feature has not been requested / Eu pesquisei os issues existentes e este recurso nao foi solicitado
+          required: true
